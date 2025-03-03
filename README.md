@@ -46,10 +46,8 @@ To get started with the Todo List application, follow these steps:
 
 **Adding a Todo**:
 Enter a task in the input field and click the "Add" button.
-
 **Editing a Todo**:
 Click the edit icon (pencil) next to the task you want to edit. The task will appear in the input field for modification. After editing, click "Add" to save the changes.
-
 **Deleting a Todo**:
 Click the delete icon (trash can) next to the task you want to remove.
 
