@@ -32,11 +32,14 @@ To get started with the Todo List application, follow these steps:
    ```bash
    git clone https://github.com/your-username/todo-list-app.git
 2. **Navigate to the project directory**:
+   ```bash
    cd todo-list-app
 3. **Install dependencies**:
-   npm install
+    ```bash
+    npm install
 4. **Run the development server**:
-   npm run dev
+    ```bash
+    npm run dev
 5. Open your browser and visit http://localhost:5173 to view the application.
 
 ## Usage
