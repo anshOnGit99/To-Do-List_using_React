@@ -1,62 +1,62 @@
-import { useState, useEffect } from "react"
-import TodoInput from "./components/TodoInput"
-import TodoList from "./components/TodoList"
+import { useState, useEffect } from "react";
+import TodoInput from "./components/TodoInput";
+import TodoList from "./components/TodoList";
 
 function App() {
-  // let todos=[
-  //   'go to the gym',
-  //   'Eat more fruits and veggies'
-  // ]
+  const [todos, setTodos] = useState([]);
+  const [todoValue, setTodoValue] = useState('');
 
-  //npm run dev ---command to run thre project 
-
-  const [todos,setTodos]=useState([])
-  const [todoValue, setTodoValue]=useState('')
-
-  function persistData(newList){
-    localStorage.setItem('todos',JSON.stringify({todos: newList}))
+  function persistData(newList) {
+    localStorage.setItem("todos", JSON.stringify({ todos: newList }));
   }
 
-  function handleAddTodos(newTodo){
-    const newTodoList=[...todos,newTodo]
-    persistData(newTodoList)
-    setTodos(newTodoList)
+  function handleAddTodos(newTodo) {
+    const trimmed = newTodo.trim();
+    if (!trimmed) return; // prevent empty or whitespace todos
+
+    const newList = [...todos, trimmed];
+    setTodos(newList);
+    persistData(newList);
   }
 
-  function handleDeleteTodo(index){
-    const newTodoList= todos.filter((todo,todoIndex)=>{
-      return todoIndex !==index
-    })
-    persistData(newTodoList)
-    setTodos(newTodoList)
+  function handleDeleteTodo(index) {
+    const filtered = todos.filter((_, i) => i !== index);
+    setTodos(filtered);
+    persistData(filtered);
   }
 
-  function handleEditToDo(index){
-    const valueToBeEdited= todos[index]
-    setTodoValue(valueToBeEdited)
-    handleDeleteTodo(index)
+  function handleEditToDo(index) {
+    const value = todos[index];
+    setTodoValue(value);
+    handleDeleteTodo(index);
   }
 
-  useEffect(()=>{
-    if(!localStorage){
-      return 
+  useEffect(() => {
+    const localData = localStorage.getItem("todos");
+    if (!localData) return;
+    try {
+      const parsed = JSON.parse(localData);
+      if (parsed?.todos) setTodos(parsed.todos);
+    } catch (e) {
+      console.error("LocalStorage parse error", e);
     }
-
-    let localToDos=localStorage.getItem('todos')
-    if(!localToDos){
-      return
-    }
-
-    localToDos=JSON.parse(localToDos).todos
-    setTodos(localToDos)
-  },[])
+  }, []);
 
   return (
     <>
-      <TodoInput todoValue={todoValue} setTodoValue={setTodoValue} handleAddTodos={handleAddTodos} />
-      <TodoList handleEditToDo={handleEditToDo} handleDeleteTodo={handleDeleteTodo} todos={todos} />
+      <TodoInput
+        todoValue={todoValue}
+        setTodoValue={setTodoValue}
+        handleAddTodos={handleAddTodos}
+      />
+
+      <TodoList
+        todos={todos}
+        handleEditToDo={handleEditToDo}
+        handleDeleteTodo={handleDeleteTodo}
+      />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

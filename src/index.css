@@ -3,72 +3,65 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  color: #202124;
+  color: #2d3748;
 }
 
-h1,
-h2,
-h3,
-input,
-button {
-  font-family: 'Press Start 2P', system-ui;
+body {
+  background: #eff6ff;
 }
 
 #root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 14px;
-  background: #eff6ff;
-  gap: 14px;
+  padding: 16px;
+  gap: 20px;
 }
 
 header {
   display: flex;
-  align-items: stretch;
-}
-
-header,
-.main {
-  max-width: 800px;
+  max-width: 700px;
   width: 100%;
   margin: 0 auto;
-  gap: 14px;
+  gap: 12px;
 }
 
 header input {
   flex: 1;
-  border-radius: 14px;
-  outline: none;
-  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  font-size: 1em;
+  background: white;
+  transition: 0.2s;
+}
+
+header input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #bfdbfe;
 }
 
 header button {
-  border-radius: 14px;
-  background: transparent;
-  transition-duration: 200ms;
+  padding: 14px 24px;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: white;
+  font-weight: 600;
   cursor: pointer;
+  border: none;
+  transition: 0.2s;
 }
 
 header button:hover {
-  opacity: 0.7;
-}
-
-header button,
-header input {
-  padding: 14px 18px;
-  border: none;
-  outline: none;
-  background: white;
-}
-
-p {
-  font-size: 0.9em;
+  background: #2563eb;
 }
 
 .main {
   display: flex;
   flex-direction: column;
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
   gap: 14px;
 }
 
@@ -76,42 +69,47 @@ p {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px;
-  border-radius: 14px;
+  padding: 16px;
   background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  transition: 0.2s ease;
+}
+
+.todoItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 .todoItem p {
   flex: 1;
+  font-size: 1em;
+  font-weight: 500;
 }
 
 .actionsContainer {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .actionsContainer button {
-  transition-duration: 200ms;
+  font-size: 18px;
+  padding: 8px;
   border: none;
   background: transparent;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+.editBtn i {
+  color: #3b82f6;
+}
+
+.deleteBtn i {
+  color: #ef4444;
 }
 
 .actionsContainer button:hover {
-  opacity: 0.7;
-}
-
-
-
-@media (min-width: 640px) {
-
-  header button,
-  header input {
-    font-size: 1.2em;
-  }
-
-  p {
-    font-size: 1em;
-  }
+  transform: scale(1.1);
 }
